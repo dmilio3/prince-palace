@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Palace | Royal Gaming Room</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+color:#f7e7c7;
+font-family:Georgia,serif;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#503066,#1c102b 50%,#09060f);
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px;
+background:#130b20;
+border-bottom:1px solid #ad8546;
+}
+.gold{
+background:linear-gradient(120deg,#95703a,#fff0b5,#b18a43,#f6d58b);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.monogram{font-size:30px;font-weight:bold}
+.balance{
+border:1px solid #a88a50;
+border-radius:30px;
+padding:10px 15px;
+color:#b8e3ff;
+font-size:13px;
+}
+.hero{
+text-align:center;
+padding:42px 15px 30px;
+}
+.crown{font-size:76px;line-height:1}
+.roman{letter-spacing:6px;font-size:12px}
+h1{
+font-size:clamp(38px,8vw,80px);
+line-height:.95;
+margin:20px 0;
+text-shadow:0 4px 30px #d3a65330;
+}
+.subtitle{
+color:#b8e3ff;
+font-size:11px;
+letter-spacing:4px;
+}
+.motto{font-style:italic;color:#c8b797}
+main{max-width:1000px;margin:auto;padding:20px}
+.section{
+text-align:center;
+letter-spacing:4px;
+font-size:12px;
+margin-bottom:25px;
+}
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+}
+.game{
+position:relative;
+overflow:hidden;
+border:1px solid #b18a43;
+border-radius:20px;
+min-height:300px;
+text-align:center;
+padding:25px 16px;
+box-shadow:0 12px 30px #0008,inset 0 0 30px #0005;
+transition:transform .3s;
+}
+.game:hover{transform:translateY(-5px)}
+.slots{background:radial-gradient(ellipse at top,#714795,#21102f)}
+.roulette{background:radial-gradient(ellipse at top,#733b49,#260e19)}
+.blackjack{background:radial-gradient(ellipse at top,#24674e,#09291f)}
+.art{
+height:125px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+}
+.reel{
+background:linear-gradient(#c9bba3,#fff8df,#c9bba3);
+border:3px solid #b88d40;
+border-radius:8px;
+color:#491c51;
+font-size:32px;
+width:58px;
+padding:18px 0;
+box-shadow:0 0 15px #e2b35b55;
+}
+.wheel{
+width:120px;height:120px;
+border:7px solid #d4ad65;
+border-radius:50%;
+background:repeating-conic-gradient(#9b2436 0deg 15deg,#17151c 15deg 30deg);
+box-shadow:0 0 20px #d4ad6555;
+display:grid;place-items:center;
+}
+.hub{
+background:#d4ad65;
+width:48px;height:48px;
+border-radius:50%;
+border:6px solid #715125;
+}
+.playcard{
+background:#fff9e9;
+color:#14141b;
+width:66px;height:95px;
+border-radius:7px;
+font-size:29px;
+padding-top:12px;
+box-shadow:0 6px 15px #0008;
+transform:rotate(-12deg);
+}
+.playcard.red{color:#a51c35;transform:rotate(12deg)}
+h2{font-size:25px;margin:18px 0 8px}
+.game p{color:#e0d3e8;font-size:14px}
+button{
+background:linear-gradient(110deg,#9e7636,#f5d78e,#b68a45);
+border:0;
+border-radius:25px;
+color:#211329;
+padding:12px 24px;
+font-weight:bold;
+letter-spacing:1px;
+cursor:pointer;
+}
+footer{
+text-align:center;
+padding:35px 20px;
+color:#ad9eb9;
+font-size:12px;
+line-height:1.8;
+}
+dialog{
+max-width:85%;
+background:#261735;
+color:#f7e7c7;
+border:1px solid #d4ad65;
+border-radius:18px;
+padding:25px;
+text-align:center;
+}
+dialog::backdrop{background:#000b}
+</style>
+</head>
+<body>
+<header>
+<div class="monogram gold">P♛P</div>
+<div class="balance">◆ <span id="chips">10,000</span> Royal Chips</div>
+</header>
+
+<section class="hero">
+<div class="crown gold">♛</div>
+<div class="roman gold">III</div>
+<h1 class="gold">Prince Palace</h1>
+<div class="subtitle">THE ROYAL GAMING ROOM</div>
+<p class="motto">Luxury. Freedom. Privacy.</p>
+</section>
+
+<main>
+<div class="section gold">CHOOSE YOUR EXPERIENCE</div>
+<div class="games">
+
+<article class="game slots">
+<div class="art">
+<div class="reel">♛</div>
+<div class="reel">7</div>
+<div class="reel">◆</div>
+</div>
+<h2 class="gold">Verdugo Royal</h2>
+<p>The signature palace slots.</p>
+<button onclick="preview('Verdugo Royal')">ENTER ROOM</button>
+</article>
+
+<article class="game roulette">
+<div class="art">
+<div class="wheel"><div class="hub"></div></div>
+</div>
+<h2 class="gold">Royal Roulette</h2>
+<p>The elegance of the European wheel.</p>
+<button onclick="preview('Royal Roulette')">ENTER ROOM</button>
+</article>
+
+<article class="game blackjack">
+<div class="art">
+<div class="playcard">A<br>♠</div>
+<div class="playcard red">K<br>♥</div>
+</div>
+<h2 class="gold">Palace Blackjack</h2>
+<p>Take your seat at the velvet table.</p>
+<button onclick="preview('Palace Blackjack')">ENTER ROOM</button>
+</article>
+
+</div>
+</main>
+
+<footer>
+<div class="gold">♛ PRINCE PALACE ♛</div>
+<p>Complimentary royal entertainment.<br>
+Virtual chips only. No deposits or cash prizes.</p>
+<p>Design preview • Gaming rooms under development</p>
+</footer>
+
+<dialog id="room">
+<h2 class="gold" id="roomName"></h2>
+<p>This gaming room is under development.</p>
+<button onclick="document.getElementById('room').close()">RETURN TO PALACE</button>
+</dialog>
+
+<script>
+function preview(name){
+document.getElementById('roomName').textContent=name;
+document.getElementById('room').showModal();
+}
+try{
+const chips=localStorage.getItem('royalChips');
+if(chips!==null && Number.isFinite(Number(chips))){
+document.getElementById('chips').textContent=Number(chips).toLocaleString();
+}
+}catch(e){}
+</script>
+</body>
+</html>
