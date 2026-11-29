@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Palace Casino & Social Club</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:24px;
+  background:radial-gradient(ellipse at top,#492365,#100b18 70%);
+  color:#f4dca4;text-align:center;
+  font-family:Arial,sans-serif;
+  min-height:100vh
+}
+h1,h2{font-family:Georgia,serif}
+h1{letter-spacing:4px}
+.panel{
+  max-width:500px;margin:20px auto;padding:24px;
+  background:#21142e;border:1px solid #b89958;
+  border-radius:18px
+}
+button,select{
+  background:#412456;color:#ffe4a6;
+  border:1px solid #c6a361;
+  border-radius:9px;padding:13px;
+  margin:5px;font-size:16px
+}
+button:active{background:#79528e}
+#result{font-size:22px;min-height:65px}
+#balance{font-size:36px}
+small{color:#cbbbd5}
+</style>
+</head>
+<body>
+
+<div style="font-size:65px">♛</div>
+<h1>PRINCE PALACE</h1>
+<p>CASINO & SOCIAL CLUB</p>
+<p>Luxury. Freedom. Privacy.</p>
+
+<div class="panel">
+<small>YOUR ROYAL CHIPS</small>
+<h2 id="balance">10,000</h2>
+<button onclick="refill()">Free Refill</button>
+</div>
+
+<div class="panel">
+<h2>The Royal Gaming Room</h2>
+<button onclick="choose('slots')">Verdugo Royal</button>
+<button onclick="choose('roulette')">Roulette</button>
+<button onclick="choose('blackjack')">Blackjack</button>
+
+<h2 id="game"></h2>
+<p id="rules"></p>
+
+<label>Play chips:
+<select id="bet">
+<option>100</option>
+<option>250</option>
+<option>500</option>
+</select>
+</label>
+
+<div id="actions"></div>
+<p id="result"></p>
+</div>
+
+<small>
+Free-play prototype. Virtual chips have no cash value.
+No deposits, purchases, withdrawals or redeemable prizes.
+</small>
+
+<script>
+const $ = id => document.getElementById(id);
+let chips = 10000;
+let mode, hand, dealer, wager;
+let active = false;
+
+try {
+  const saved = localStorage.getItem("royalChips");
+  if(saved !== null) chips = Number(saved);
+} catch(e) {}
+
+function random(n){
+  const a = new Uint32Array(1);
+  const limit = 4294967296 - 4294967296 % n;
+  do { crypto.getRandomValues(a); }
+  while(a[0] >= limit);
+  return a[0] % n;
+}
+
+function show(message){
+  $("result").textContent = message;
+  $("balance").textContent = chips.toLocaleString();
+  try {
+    localStorage.setItem("royalChips",chips);
+  } catch(e) {}
+}
+
+function refill(){
+  if(active) return show("Finish your hand first.");
+  chips = Math.max(chips,10000);
+  show("Complimentary chips restored.");
+}
+
+function choose(m){
+  if(active) return show("Finish your hand first.");
+  mode = m;
+
+  const names = {
+    slots:"Verdugo Royal",
+    roulette:"Royal Roulette",
+    blackjack:"Palace Blackjack"
+  };
+
+  const rules = {
+    slots:"Three independent reels. Five equally likely symbols. Triple returns 5×. One pair returns 1.5×. Theoretical return: 92%.",
+    roulette:"European wheel, 0–36. Red or black returns 2×. Zero loses. Theoretical return: 97.3%.",
+    blackjack:"Simplified blackjack. Dealer stands on 17. Wins return 2×. Ties refund your chips. No splits or doubles."
+  };
+
+  $("game").textContent = names[m];
+  $("rules").textContent = rules[m];
+
+  $("actions").innerHTML =
+    m === "slots"
+    ? '<button onclick="play()">Spin</button>'
+    : m === "roulette"
+    ? '<button onclick="play(1)">Red</button><button onclick="play(0)">Black</button>'
+    : '<button onclick="play()">Deal</button><button onclick="hit()">Hit</button><button onclick="stand()">Stand</button>';
+
+  show("Welcome to the table.");
+}
+
+function card(){
+  return 1 + random(13);
+}
+
+function total(h){
+  let s = h.reduce((a,b)=>a+Math.min(b,10),0);
+  if(h.includes(1) && s+10<=21) s+=10;
+  return s;
+}
+
+function play(color){
+  if(active) return;
+  wager = Number($("bet").value);
+
+  if(chips<wager)
+    return show("Use your complimentary refill.");
+
+  chips -= wager;
+
+  if(mode==="slots"){
+    const symbols=["♛","♦","★","♜","✦"];
+    const reels=[random(5),random(5),random(5)];
+    const unique=new Set(reels).size;
+    const payout=unique===1?5:unique===2?1.5:0;
+
+    chips+=wager*payout;
+
+    show(reels.map(x=>symbols[x]).join("   ")
+      +" — "+(payout?"Return: "+wager*payout:"No match"));
+  }
+
+  else if(mode==="roulette"){
+    const n=random(37);
+    const red=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(n);
+    const win=n!==0 && Number(red)===color;
+
+    if(win) chips+=wager*2;
+
+    show(n+" "+(n===0?"Green":red?"Red":"Black")
+      +" — "+(win?"You win!":"No win"));
+  }
+
+  else{
+    hand=[card(),card()];
+    dealer=[card(),card()];
+    active=true;
+    show("Your total: "+total(hand)
+      +" | Dealer shows: "+Math.min(dealer[0],10));
+  }
+}
+
+function hit(){
+  if(!active)return;
+  hand.push(card());
+
+  if(total(hand)>21){
+    active=false;
+    show("Bust: "+total(hand));
+  }else{
+    show("Your total: "+total(hand));
+  }
+}
+
+function stand(){
+  if(!active)return;
+
+  while(total(dealer)<17)dealer.push(card());
+
+  const a=total(hand),b=total(dealer);
+  const payout=b>21||a>b?2:a===b?1:0;
+
+  chips+=wager*payout;
+  active=false;
+
+  show("You: "+a+" | Dealer: "+b+" — "
+    +(payout===2?"You win!":payout===1?"Tie":"Dealer wins"));
+}
+
+choose("slots");
+</script>
+</body>
+</html>
